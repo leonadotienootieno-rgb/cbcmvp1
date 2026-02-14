@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+</head>
+<body>
+    <h2>CBC Career Assessment</h2>
+    <p>Assessment fee: <strong>KES 300</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Pay & Continue</button>
+    </form>
+</body>
+</html>
