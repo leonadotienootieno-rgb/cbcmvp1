@@ -3,6 +3,11 @@ from django.db import models
 class Student(models.Model):
     name = models.CharField(max_length=100)
     parent_email = models.EmailField()
+    assessment_type = models.CharField(
+        max_length=3,
+        choices=[('CBC', 'CBC'), ('UNI', 'UNI')],
+        default='CBC'
+    )
     payment_confirmed = models.BooleanField(default=False) # store answers as JSON
     answers = models.JSONField(null=True, blank=True) 
     created_at = models.DateTimeField(auto_now_add=True)

@@ -4,11 +4,15 @@
     <title>Payment</title>
 </head>
 <body>
-    <h2>CBC Career Assessment</h2>
+    <h2>Student Assessment Payment</h2>
     <p>Assessment fee: <strong>KES 300</strong></p>
+    {% if mode %}
+        <p>You selected: <strong>{% if mode == 'CBC' %}CBC pathway choice{% else %}University course fit{% endif %}</strong></p>
+    {% endif %}
 
     <form method="post">
         {% csrf_token %}
+        <input type="hidden" name="mode" value="{{ mode }}">
         <button type="submit">Pay & Continue</button>
     </form>
 </body>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Learning Pathway Report</title>
+    <title>Student Report</title>
 
     <style>
         body {
@@ -49,9 +49,15 @@
 
 <body>
 
-    <h1>Student Learning Pathway Report</h1>
+    <h1>
+        {% if student.assessment_type == 'CBC' %}
+            Student Learning Pathway Report
+        {% else %}
+            University Course Fit Report
+        {% endif %}
+    </h1>
     <p style="text-align:center;">
-        Prepared to support informed subject and pathway choices under the CBC system
+        Prepared to support informed choices for CBC pathways or university courses.
     </p>
 
     <div class="section">
@@ -59,44 +65,46 @@
         <strong>Date:</strong> {{ student.created_at|date:"F j, Y" }}
     </div>
 
-    <h2>Primary Learning Pathway</h2>
+    <h2>{% if student.assessment_type == 'CBC' %}Primary Learning Pathway{% else %}Primary Course Area{% endif %}</h2>
     <div class="highlight">
         <strong>{{ student.primary_pathway }}</strong>
         <p>
-            This pathway reflects the learning areas where the student currently shows
-            the strongest interest and natural engagement based on the assessment.
+            {% if student.assessment_type == 'CBC' %}
+                This pathway reflects the learning areas where the student currently shows the strongest interest and natural engagement based on the assessment.
+            {% else %}
+                This recommendation reflects the university course area that best matches the student's interests and strengths.
+            {% endif %}
         </p>
     </div>
 
-    <h2>Secondary Strength Area</h2>
+    <h2>{% if student.assessment_type == 'CBC' %}Secondary Strength Area{% else %}Secondary Course Area{% endif %}</h2>
     <div class="highlight">
         <strong>{{ student.secondary_pathway }}</strong>
         <p>
-            This represents an additional area of strength that may complement the
-            primary pathway and support balanced learning development.
+            {% if student.assessment_type == 'CBC' %}
+                This represents an additional area of strength that may complement the primary pathway.
+            {% else %}
+                This represents another strong university course area that could also suit the student's profile.
+            {% endif %}
         </p>
     </div>
 
     <h2>What This Means</h2>
     <p>
-        The results of this assessment are intended to guide learners, parents, and
-        educators when making subject selections and pathway decisions.
-        They do not limit the learner but rather highlight areas where the learner
-        may thrive with the right support.
+        The results of this assessment are intended to guide learners, parents, and educators when making subject selections, pathway decisions, or university course choices.
     </p>
 
     <h2>Recommended Next Steps</h2>
     <ul>
-        <li>Discuss the results together as a family</li>
-        <li>Explore CBC subject options aligned with the recommended pathways</li>
+        <li>Discuss the results together as a family or with a school counselor</li>
+        <li>Explore subjects or degree programs aligned with the recommended path</li>
         <li>Encourage the learner to engage in activities related to their strengths</li>
     </ul>
 
     <div class="footer">
         <p>
             <strong>Disclaimer:</strong><br>
-            This assessment is a guidance tool and should be used alongside professional
-            educational advice. Learners’ interests and abilities may evolve over time.
+            This assessment is a guidance tool and should be used alongside professional educational advice. Learners’ interests and abilities may evolve over time.
         </p>
 
         <p>

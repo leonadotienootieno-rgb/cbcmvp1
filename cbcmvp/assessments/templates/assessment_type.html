@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Assessment Type</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="mb-4 text-primary">Select Your Assessment Path</h1>
+            <p class="lead">Choose the version of the test that matches your current journey.</p>
+
+            <div class="d-grid gap-3">
+                <a href="{% url 'payment' %}?mode=CBC" class="btn btn-outline-primary btn-lg">CBC graduate choosing a pathway</a>
+                <a href="{% url 'payment' %}?mode=UNI" class="btn btn-primary btn-lg">High school leaver choosing university courses</a>
+            </div>
+
+            <p class="mt-4 text-muted">After selecting your path, you will complete the relevant questionnaire and receive a tailored recommendation.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

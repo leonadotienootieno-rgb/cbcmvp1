@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>CBC Career Assessment</title>
+    <title>{% if mode == 'CBC' %}CBC Career Assessment{% else %}University Course Fit Assessment{% endif %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
 <div class="container mt-5">
-    <h2 class="text-center mb-4">CBC Career Assessment</h2>
+    <h2 class="text-center mb-4">
+        {% if mode == 'CBC' %}CBC Career Pathway Assessment{% else %}University Course Fit Assessment{% endif %}
+    </h2>
 
     <form id="assessmentForm" method="POST">
         {% csrf_token %}
+        <input type="hidden" name="assessment_type" value="{{ mode }}">
 
-        <!-- Student Info -->
         <div class="mb-3">
             <label for="name" class="form-label">Student Name</label>
             <input type="text" class="form-control" id="name" name="name" required>
@@ -26,372 +28,21 @@
 
         <hr>
 
-        <!-- Questions -->
         <div id="questions">
-            <!-- Question 1 -->
-            <div class="mb-3">
-                <label class="form-label">1. I enjoy experimenting and doing science projects.</label>
-                <select class="form-select" name="q1" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="mb-3">
-                <label class="form-label">2. I like solving problems using math or logic.</label>
-                <select class="form-select" name="q2" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="mb-3">
-                <label class="form-label">3. I enjoy drawing, painting, or creating art.</label>
-                <select class="form-select" name="q3" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="mb-3">
-                <label class="form-label">4. I like helping others or being involved in community work.</label>
-                <select class="form-select" name="q4" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 5 -->
-            <div class="mb-3">
-                <label class="form-label">5. I enjoy working with my hands or fixing things.</label>
-                <select class="form-select" name="q5" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 6 -->
-            <div class="mb-3">
-                <label class="form-label">6. I like leading groups or organizing events.</label>
-                <select class="form-select" name="q6" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 7 -->
-            <div class="mb-3">
-                <label class="form-label">7. I enjoy reading and writing stories or essays.</label>
-                <select class="form-select" name="q7" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 8 -->
-            <div class="mb-3">
-                <label class="form-label">8. I like conducting experiments and analyzing results.</label>
-                <select class="form-select" name="q8" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 9 -->
-            <div class="mb-3">
-                <label class="form-label">9. I enjoy solving puzzles or programming challenges.</label>
-                <select class="form-select" name="q9" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-            <!-- Question 10 -->
-            <div class="mb-3">
-                <label class="form-label">10. I enjoy acting, performing, or public speaking.</label>
-                <select class="form-select" name="q10" required>
-                    <option value="">Select answer</option>
-                    <option value="A">Strongly Agree</option>
-                    <option value="B">Agree</option>
-                    <option value="C">Disagree</option>
-                    <option value="D">Strongly Disagree</option>
-                </select>
-            </div>
-
-              <!-- 11 -->
-        <div class="mb-3">
-            <label class="form-label">11. I enjoy researching new topics.</label>
-            <select class="form-select" name="q11" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
+            {% for question in questions %}
+                <div class="mb-3">
+                    <label class="form-label">{{ forloop.counter }}. {{ question.text }}</label>
+                    <select class="form-select" name="{{ question.id }}" required>
+                        <option value="">Select answer</option>
+                        <option value="A">Strongly Agree</option>
+                        <option value="B">Agree</option>
+                        <option value="C">Disagree</option>
+                        <option value="D">Strongly Disagree</option>
+                    </select>
+                </div>
+            {% endfor %}
         </div>
 
-        <!-- 12 -->
-        <div class="mb-3">
-            <label class="form-label">12. I enjoy building or constructing things.</label>
-            <select class="form-select" name="q12" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 13 -->
-        <div class="mb-3">
-            <label class="form-label">13. I enjoy debating ideas with others.</label>
-            <select class="form-select" name="q13" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 14 -->
-        <div class="mb-3">
-            <label class="form-label">14. I enjoy caring for people or animals.</label>
-            <select class="form-select" name="q14" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 15 -->
-        <div class="mb-3">
-            <label class="form-label">15. I enjoy organizing information neatly.</label>
-            <select class="form-select" name="q15" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 16 -->
-        <div class="mb-3">
-            <label class="form-label">16. I enjoy designing digital or creative projects.</label>
-            <select class="form-select" name="q16" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 17 -->
-        <div class="mb-3">
-            <label class="form-label">17. I enjoy managing money or planning budgets.</label>
-            <select class="form-select" name="q17" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 18 -->
-        <div class="mb-3">
-            <label class="form-label">18. I enjoy teamwork and collaboration.</label>
-            <select class="form-select" name="q18" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 19 -->
-        <div class="mb-3">
-            <label class="form-label">19. I enjoy learning about technology.</label>
-            <select class="form-select" name="q19" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 20 -->
-        <div class="mb-3">
-            <label class="form-label">20. I enjoy planning and organizing events.</label>
-            <select class="form-select" name="q20" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 21 -->
-        <div class="mb-3">
-            <label class="form-label">21. I enjoy observing and studying nature.</label>
-            <select class="form-select" name="q21" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 22 -->
-        <div class="mb-3">
-            <label class="form-label">22. I enjoy creating videos or digital content.</label>
-            <select class="form-select" name="q22" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 23 -->
-        <div class="mb-3">
-            <label class="form-label">23. I enjoy persuading people with ideas.</label>
-            <select class="form-select" name="q23" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 24 -->
-        <div class="mb-3">
-            <label class="form-label">24. I enjoy learning new languages.</label>
-            <select class="form-select" name="q24" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 25 -->
-        <div class="mb-3">
-            <label class="form-label">25. I enjoy working outdoors.</label>
-            <select class="form-select" name="q25" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 26 -->
-        <div class="mb-3">
-            <label class="form-label">26. I enjoy problem-solving under pressure.</label>
-            <select class="form-select" name="q26" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 27 -->
-        <div class="mb-3">
-            <label class="form-label">27. I enjoy caring for the environment.</label>
-            <select class="form-select" name="q27" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 28 -->
-        <div class="mb-3">
-            <label class="form-label">28. I enjoy teaching others new skills.</label>
-            <select class="form-select" name="q28" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 29 -->
-        <div class="mb-3">
-            <label class="form-label">29. I enjoy analyzing patterns and trends.</label>
-            <select class="form-select" name="q29" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-        <!-- 30 -->
-        <div class="mb-3">
-            <label class="form-label">30. I enjoy working independently on tasks.</label>
-            <select class="form-select" name="q30" required>
-                <option value="">Select answer</option>
-                <option value="A">Strongly Agree</option>
-                <option value="B">Agree</option>
-                <option value="C">Disagree</option>
-                <option value="D">Strongly Disagree</option>
-            </select>
-        </div>
-
-    
-        </div>
-
-        <!-- Hidden input for JSON submission -->
         <input type="hidden" name="answers_json" id="answers_json">
 
         <button type="submit" class="btn btn-primary mt-3">Submit Assessment</button>
@@ -403,13 +54,11 @@ document.getElementById("assessmentForm").addEventListener("submit", function(e)
     e.preventDefault();
 
     const answers = {};
-    for(let i=1; i<=30; i++){
-        const val = document.querySelector(`[name=q${i}]`).value;
-        answers[`q${i}`] = val;
-    }
+    document.querySelectorAll('#questions select').forEach(select => {
+        answers[select.name] = select.value;
+    });
 
     document.getElementById("answers_json").value = JSON.stringify(answers);
-
     this.submit();
 });
 </script>

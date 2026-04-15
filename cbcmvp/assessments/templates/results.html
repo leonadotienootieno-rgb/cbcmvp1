@@ -7,18 +7,36 @@
 <body class="bg-light">
 
 <div class="container mt-5 text-center">
-    <h2>Career Pathway Recommendation</h2>
+    <h2>
+        {% if student.assessment_type == 'CBC' %}
+            Career Pathway Recommendation
+        {% else %}
+            University Course Fit Recommendation
+        {% endif %}
+    </h2>
 
     <div class="card mt-4 p-4 shadow">
-        <h4 class="text-success">Primary Pathway</h4>
+        <h4 class="text-success">
+            {% if student.assessment_type == 'CBC' %}
+                Primary Pathway
+            {% else %}
+                Recommended Course Area
+            {% endif %}
+        </h4>
         <p class="fs-5">{{ student.primary_pathway }}</p>
 
-        <h5 class="mt-3">Secondary Pathway</h5>
-        <p>{{ student.secondary_pathway }}</p>
+        <h5 class="mt-3">
+            {% if student.assessment_type == 'CBC' %}
+                Secondary Pathway
+            {% else %}
+                Secondary Course Match
+            {% endif %}
+        </h5>
+        <p>{{ student.secondary_pathway|default:"Additional recommendation not identified" }}</p>
     </div>
 
     <div class="mt-4">
-        <a href="{{ student.pdf_file.url }}" class="btn btn-primary" download>
+        <a href="{% url 'download_pdf' student.id %}" class="btn btn-primary">
             Download Full Report (PDF)
         </a>
     </div>
